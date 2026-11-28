@@ -6,7 +6,21 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
   calculateEstimate();
   initKeyboardNavigation();
+  initDynamicFavicon();
 });
+
+// Light up browser tab logo when active; dim when tab is in background
+function initDynamicFavicon() {
+  const favicon = document.getElementById('dynamic-favicon');
+  if (!favicon) return;
+  const updateFavicon = () => {
+    favicon.href = document.hidden ? 'favicon-dim.svg' : 'favicon.svg';
+  };
+  document.addEventListener('visibilitychange', updateFavicon);
+  window.addEventListener('focus', () => { favicon.href = 'favicon.svg'; });
+  window.addEventListener('blur', () => { favicon.href = 'favicon-dim.svg'; });
+  updateFavicon();
+}
 
 // Sticky Navigation Header Scroll Effect
 function initNavigation() {
