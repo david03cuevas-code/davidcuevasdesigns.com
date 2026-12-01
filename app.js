@@ -282,16 +282,39 @@ function calculateEstimate() {
 }
 
 // Modal Control Logic
+function getEstimatorSummary() {
+  const typeEl = document.getElementById('structure-type');
+  const sqftEl = document.getElementById('sqft-val');
+  const postEl = document.getElementById('post-size');
+  const joineryEl = document.getElementById('joinery-type');
+  const priceEl = document.getElementById('price-output');
+
+  if (!typeEl || !priceEl) return 'Not specified';
+  const typeText = typeEl.options[typeEl.selectedIndex]?.text || typeEl.value;
+  const sqftText = sqftEl ? sqftEl.innerText : '';
+  const postText = postEl ? postEl.value : '';
+  const joineryText = joineryEl ? joineryEl.options[joineryEl.selectedIndex]?.text || joineryEl.value : '';
+  return `${typeText} | ${sqftText} | ${postText} posts | ${joineryText} | Est: ${priceEl.innerText}`;
+}
+
 function openConsultationModal(mode = 'client') {
   const modal = document.getElementById('modal');
   const modalTitle = document.getElementById('modal-title');
-  
+  const inquiryInput = document.getElementById('inquiry-type');
+  const estimateInput = document.getElementById('estimated-range');
+
   if (mode === 'trade') {
     modalTitle.innerText = 'Trade Partner Portal Inquiry';
+    if (inquiryInput) inquiryInput.value = 'Trade Partner Portal Inquiry';
   } else {
     modalTitle.innerText = 'Request Estate Consultation';
+    if (inquiryInput) inquiryInput.value = 'Estate Consultation';
   }
-  
+
+  if (estimateInput) {
+    estimateInput.value = getEstimatorSummary();
+  }
+
   modal.classList.add('active');
 }
 
@@ -299,7 +322,7 @@ function closeModal() {
   document.getElementById('modal').classList.remove('active');
 }
 
-// Form Submission with Web3Forms & Graceful Feedback
+// Form Submission via Netlify Forms (with Honeypot Spam Protection)
 async function submitForm(e) {
   e.preventDefault();
   const submitBtn = document.getElementById('submit-btn');
@@ -309,30 +332,31 @@ async function submitForm(e) {
 
   const name = document.getElementById('client-name').value;
   const form = document.getElementById('consultation-form');
-  const formData = new FormData(form);
-
-  const key = document.getElementById('web3forms-key').value;
-
-  if (key && key !== 'YOUR_ACCESS_KEY_HERE') {
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData
-      });
-      const result = await response.json();
-      if (result.success) {
-        alert(`Thank you, ${name}! Your estate consultation request has been sent to David Cuevas Designs. Master Joiner David Cuevas will contact you within 24 hours.`);
-      } else {
-        alert(`Thank you, ${name}! Your request has been recorded. David Cuevas will reach out to you shortly.`);
-      }
-    } catch (err) {
-      alert(`Thank you, ${name}! Your request has been received. David Cuevas will contact you within 24 hours.`);
-    }
-  } else {
-    alert(`Thank you, ${name}! Your estate consultation request has been submitted. Master Joiner David Cuevas will contact you within 24 hours.`);
+  const estimateInput = document.getElementById('estimated-range');
+  if (estimateInput && !estimateInput.value) {
+    estimateInput.value = getEstimatorSummary();
   }
 
-  submitBtn.innerText = originalText;
-  submitBtn.disabled = false;
-  closeModal();
+  const formData = new FormData(form);
+
+  try {
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formData).toString()
+    });
+
+    if (response.ok) {
+      form.reset();
+      alert(`Thank you, ${name}! Your estate consultation request has been received by David Cuevas Designs. Master Joiner David Cuevas will contact you within 24 hours.`);
+      closeModal();
+    } else {
+      alert(`We couldn't complete your online request right now. Please call or text David Cuevas directly at (813) 822-1979 so we don't miss your project.`);
+    }
+  } catch (err) {
+    alert(`Connection error while submitting your request. Please call or text David Cuevas directly at (813) 822-1979 so we don't miss your project.`);
+  } finally {
+    submitBtn.innerText = originalText;
+    submitBtn.disabled = false;
+  }
 }

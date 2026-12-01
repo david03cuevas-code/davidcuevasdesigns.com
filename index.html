@@ -905,10 +905,14 @@
         <p style="font-size: 0.88rem;">Fill out your project details below or call David directly at <strong>(813) 822-1979</strong>. Master Joiner David Cuevas will contact you within 24 hours.</p>
       </div>
 
-      <form id="consultation-form" onsubmit="submitForm(event)">
-        <input type="hidden" name="access_key" id="web3forms-key" value="">
+      <form id="consultation-form" name="estate-consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitForm(event)">
+        <input type="hidden" name="form-name" value="estate-consultation">
         <input type="hidden" name="subject" value="New Estate Consultation Lead - davidcuevasdesigns.com">
-        <input type="hidden" name="from_name" value="David Cuevas Designs Website">
+        <input type="hidden" name="inquiry_type" id="inquiry-type" value="Estate Consultation">
+        <input type="hidden" name="estimated_range" id="estimated-range" value="">
+        <p hidden>
+          <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
+        </p>
 
         <div class="form-group">
           <label for="client-name">Full Name *</label>
