@@ -315,12 +315,45 @@ function openConsultationModal(mode = 'client') {
     estimateInput.value = getEstimatorSummary();
   }
 
+  trackAnalyticsEvent('consultation_modal_open', { inquiry_mode: mode });
   modal.classList.add('active');
 }
 
 function closeModal() {
   document.getElementById('modal').classList.remove('active');
 }
+
+// Lightweight GA4 Conversion Event Helper (Safe no-op if GA4 is blocked)
+function trackAnalyticsEvent(eventName, params = {}) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, params);
+  }
+}
+
+// Auto-track tap-to-call phone clicks & debounced estimator engagement across all pages
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackAnalyticsEvent('phone_call_click', {
+        phone_number: '(813) 822-1979',
+        page_path: window.location.pathname
+      });
+    });
+  });
+
+  let estimatorTracked = false;
+  const estimatorSection = document.getElementById('estimator');
+  if (estimatorSection) {
+    estimatorSection.addEventListener('change', () => {
+      if (!estimatorTracked) {
+        estimatorTracked = true;
+        trackAnalyticsEvent('estimator_used', {
+          estimate_summary: getEstimatorSummary()
+        });
+      }
+    });
+  }
+});
 
 // Form Submission via Netlify Forms (with Honeypot Spam Protection)
 async function submitForm(e) {
@@ -347,6 +380,11 @@ async function submitForm(e) {
     });
 
     if (response.ok) {
+      trackAnalyticsEvent('generate_lead', {
+        inquiry_type: document.getElementById('inquiry-type')?.value || 'Estate Consultation',
+        location: document.getElementById('client-location')?.value || 'Unspecified',
+        page_path: window.location.pathname
+      });
       form.reset();
       alert(`Thank you, ${name}! Your estate consultation request has been received by David Cuevas Designs. Master Joiner David Cuevas will contact you within 24 hours.`);
       closeModal();
