@@ -922,9 +922,20 @@
             <p style="font-size: 0.82rem;">Includes 100% Western Red Cedar, structural engineering stamps, city permits, 3ft deep concrete pier footings, marine-grade Teak Oil treatment application, and master installation by David Cuevas Designs.</p>
           </div>
 
-          <button class="btn btn-primary" onclick="openConsultationModal()" style="margin-top: 1.25rem;">
-            Reserve Build Slot with This Estimate
-          </button>
+          <div class="estimator-cta-stack">
+            <button type="button" class="btn btn-primary" onclick="openConsultationModal()" style="width: 100%;">
+              <i class="fa-solid fa-calendar-check"></i> Get Free On-Site Quote &amp; Cedar Sample
+            </button>
+            <div class="estimator-direct-row">
+              <a href="tel:8138221979" class="btn btn-outline" style="width: 100%; justify-content: center;">
+                <i class="fa-solid fa-phone text-gold"></i> Call (813) 822-1979
+              </a>
+              <button type="button" class="btn btn-outline" onclick="textEstimateToDavid()" style="width: 100%; justify-content: center;">
+                <i class="fa-solid fa-comment-sms text-gold"></i> Text David This Estimate
+              </button>
+            </div>
+            <p class="estimator-trust-note">Zero obligation • David brings a hand-cut Western Red Cedar Tri-Axis sample to your yard • Replies within 24 hours</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1063,6 +1074,12 @@
       </div>
     </div>
   </footer>
+
+  <nav class="mobile-sticky-bar" aria-label="Quick Contact Actions">
+    <a href="tel:8138221979" class="sticky-call"><i class="fa-solid fa-phone"></i> Call</a>
+    <a href="sms:+18138221979" class="sticky-text"><i class="fa-solid fa-comment-sms"></i> Text</a>
+    <button type="button" class="sticky-quote" onclick="openConsultationModal()"><i class="fa-solid fa-calculator"></i> Free Quote</button>
+  </nav>
 
   <script src="app.js" defer></script>
 </body>

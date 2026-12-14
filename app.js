@@ -330,11 +330,33 @@ function trackAnalyticsEvent(eventName, params = {}) {
   }
 }
 
-// Auto-track tap-to-call phone clicks & debounced estimator engagement across all pages
+// Pre-fill SMS with Estimator Specs & Track Click in GA4
+function textEstimateToDavid() {
+  const summary = getEstimatorSummary();
+  trackAnalyticsEvent('sms_text_click', {
+    source: 'estimator',
+    estimate_summary: summary,
+    page_path: window.location.pathname
+  });
+  const body = encodeURIComponent(`Hi David, I used the estimator on davidcuevasdesigns.com (${summary}). Could we set up a free on-site quote?`);
+  window.location.href = `sms:+18138221979?&body=${body}`;
+}
+
+// Auto-track tap-to-call phone clicks, SMS clicks & debounced estimator engagement across all pages
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
     link.addEventListener('click', () => {
       trackAnalyticsEvent('phone_call_click', {
+        phone_number: '(813) 822-1979',
+        page_path: window.location.pathname
+      });
+    });
+  });
+
+  document.querySelectorAll('a[href^="sms:"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackAnalyticsEvent('sms_text_click', {
+        source: 'sticky_bar',
         phone_number: '(813) 822-1979',
         page_path: window.location.pathname
       });

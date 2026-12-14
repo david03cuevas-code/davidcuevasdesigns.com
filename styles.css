@@ -1369,6 +1369,77 @@ footer {
   font-weight: 500;
 }
 
+/* High-Conversion Estimator CTA Stack & Sticky Mobile Call/Text Bar */
+.estimator-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.estimator-direct-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+.estimator-trust-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+.mobile-sticky-bar {
+  display: none;
+}
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 68px;
+  }
+  .estimator-direct-row {
+    grid-template-columns: 1fr;
+  }
+  .mobile-sticky-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.45rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 990;
+    padding: 0.55rem 0.65rem calc(0.55rem + env(safe-area-inset-bottom));
+    background: rgba(9, 11, 14, 0.96);
+    border-top: 1px solid rgba(212, 163, 115, 0.45);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
+  }
+  .mobile-sticky-bar a,
+  .mobile-sticky-bar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.62rem 0.4rem;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .sticky-call {
+    background: linear-gradient(135deg, var(--cedar-gold), var(--cedar-warm));
+    color: #090b0e;
+    border: none;
+  }
+  .sticky-text,
+  .sticky-quote {
+    background: rgba(212, 163, 115, 0.12);
+    color: var(--cedar-light);
+    border: 1px solid rgba(212, 163, 115, 0.45);
+  }
+}
+
 /* Eradicate Netlify Floating Badges & Injected Snippets */
 .netlify-badge,
 [class*="netlify-badge"],
